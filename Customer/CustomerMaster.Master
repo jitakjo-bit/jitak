@@ -1,0 +1,90 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CustomerMaster.master.cs" Inherits="WebApplication1.Customer.CustomerMaster" %>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /> | ServiceHub</title>
+
+ 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+ 
+    <link href="~/assets/css/customer.css" rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body class="sh-body">
+
+<form id="form1" runat="server">
+
+ 
+    <header class="sh-topbar">
+        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+            <a class="d-flex align-items-center gap-2 text-decoration-none" href="Explore.aspx">
+                <span><img  class="brand-badge" src ="img/Jitak-black.png" width="50" height="50"/></span>
+                <div class="lh-1">
+                    <div class="sh-brand">Jitak</div>
+                    <div class="sh-subbrand">Customer</div>
+                </div>
+            </a>
+
+            <div class="d-none d-md-flex sh-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="txtTopSearch" runat="server" class="form-control" placeholder="Search services..." />
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn sh-btn-ghost" href="MyRequests.aspx">
+                    <i class="fa-regular fa-clipboard"></i>
+                    <span class="d-none d-md-inline">My Requests</span>
+                </a>
+                <a class="btn sh-btn-ghost" href="~/Profile.aspx">
+                    <i class="fa-regular fa-user"></i>
+                    <span class="d-none d-md-inline">Profile</span>
+                </a>
+
+                <div class="dropdown">
+                    <button class="btn sh-btn-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user me-1"></i>
+                        <asp:Literal ID="litFullName" runat="server" />
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end sh-dd">
+                        <li><a class="dropdown-item" href="Profile.aspx"><i class="fa-regular fa-user me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="MyRequests.aspx"><i class="fa-regular fa-clipboard me-2"></i>My Requests</a></li>
+                        <li><hr class="dropdown-divider"/></li>
+                        <li>
+                            <asp:LinkButton ID="btnLogout" runat="server" CssClass="dropdown-item text-danger" OnClick="btnLogout_Click">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                            </asp:LinkButton>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <main class="sh-main">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </main>
+
+ 
+    <footer class="sh-footer">
+        <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between gap-2">
+            <div>© <%= DateTime.Now.Year %> Jitak. All rights reserved.</div>
+            <div class="d-flex gap-3">
+                <a href="#" class="sh-footlink">Privacy</a>
+                <a href="#" class="sh-footlink">Terms</a>
+                <a href="#" class="sh-footlink">Support</a>
+            </div>
+        </div>
+    </footer>
+
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/assets/js/customer.js"></script>
+</body>
+</html>
